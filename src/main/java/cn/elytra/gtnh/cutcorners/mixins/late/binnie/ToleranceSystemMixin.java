@@ -4,12 +4,16 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
+import binnie.genetics.api.IGene;
 import binnie.genetics.machine.acclimatiser.ToleranceSystem;
 import cn.elytra.gtnh.cutcorners.CutCorners;
 import cn.elytra.gtnh.cutcorners.util.ModConst;
 import me.fallenbreath.conditionalmixin.api.annotation.Condition;
 import me.fallenbreath.conditionalmixin.api.annotation.Restriction;
+import net.minecraft.item.ItemStack;
 
 @Mixin(value = ToleranceSystem.class, remap = false)
 @Restriction(require = @Condition(ModConst.ModId.Binnie_Genetics))
@@ -17,17 +21,25 @@ public class ToleranceSystemMixin {
 
     @ModifyExpressionValue(method = "alter", at = @At(value = "INVOKE", target = "Ljava/util/Random;nextFloat()F"))
     private float cc$bypassFailure(float original) {
-        // Acclimatiser will expand the tolerance of the active chromo,
-        // like Up 2 (active) and Up 1 (inactive), the new tolerance value will always be Up 3 (Up 2 + 1).
-        // However, it may select the inactive chromo, and result in an unchanged instance when the inactive chromo is
-        // higher.
-        // E.g., Up 1 (active) and Up 2 (inactive), the new tolerance will be Up 2 (Up 1 + 1) from the active chromo,
-        // and in this case, if it selects the inactive chromo, which is already Up 2, there's nothing changed.
-        // But I'll consider this as success, because I don't want to break the default behavior.
         if (CutCorners.getStrategy().isBinnieAcclimatiserAlwaysSuccess()) {
             return 0F;
         }
         return original;
+    }
+
+    @WrapOperation(
+        method = "alter",
+        at = @At(
+            value = "INVOKE",
+            target = "Lbinnie/genetics/machine/inoculator/Inoculator;setGene(Lbinnie/genetics/api/IGene;Lnet/minecraft/item/ItemStack;I)V"))
+    private void cc$setBothGene(IGene gene, ItemStack target, int chromoN, Operation<Void> original) {
+        // set both gene to the new higher value so that it won't "fail".
+        if (CutCorners.getStrategy().isBinnieAcclimatiserAlwaysSuccess()) {
+            original.call(gene, target, 0);
+            original.call(gene, target, 1);
+        } else {
+            original.call(gene, target, chromoN);
+        }
     }
 
 }
