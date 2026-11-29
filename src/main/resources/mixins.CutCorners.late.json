@@ -25,6 +25,7 @@
     "gregtech.cover.CoverConveyorMixin",
     "gregtech.cover.CoverPumpMixin",
     "gregtech.misc.BaseMetaTileEntityAccessor",
+    "gregtech.mte.MTEAutoChiselMixin",
     "gregtech.mte.MTEDigitalTankBaseMixin",
     "gregtech.mte.MTEHatchAirIntakeMixin",
     "gregtech.mte.MTEIndustrialApiaryMixin",
