@@ -1,21 +1,22 @@
 package cn.elytra.gtnh.cutcorners;
 
-import cn.elytra.gtnh.cutcorners.init.GTRecipeInit;
-import cn.elytra.gtnh.cutcorners.init.RailcraftRecipeInit;
-import cn.elytra.gtnh.cutcorners.init.VanillaRecipeInit;
-import cn.elytra.gtnh.cutcorners.strate.ICutCornerStrategy;
-import com.github.wohaopa.GTNHModify.GTNHModifyMod;
-import cpw.mods.fml.common.Loader;
-import cpw.mods.fml.common.ModContainer;
-import net.minecraft.launchwrapper.Launch;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import com.github.wohaopa.GTNHModify.GTNHModifyMod;
+
+import cn.elytra.gtnh.cutcorners.init.GTRecipeInit;
+import cn.elytra.gtnh.cutcorners.init.RailcraftRecipeInit;
+import cn.elytra.gtnh.cutcorners.strate.ICutCornerStrategy;
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.ModContainer;
+import net.minecraft.launchwrapper.Launch;
 
 public class CutCorners {
 
@@ -27,8 +28,7 @@ public class CutCorners {
     /**
      * The methods that directly modify the recipes without using mixins.
      */
-    private static final Runnable[] INITIALIZERS = new Runnable[]{GTRecipeInit::init, VanillaRecipeInit::init,
-        RailcraftRecipeInit::init,};
+    private static final Runnable[] INITIALIZERS = new Runnable[] { GTRecipeInit::init, RailcraftRecipeInit::init, };
 
     public static void setStrategy(@NotNull ICutCornerStrategy strategies) {
         CutCorners.strategy = strategies;

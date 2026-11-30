@@ -9,7 +9,6 @@ import gregtech.api.recipe.RecipeMap;
 import gregtech.api.util.GTRecipe;
 import mods.railcraft.api.crafting.IBlastFurnaceRecipe;
 import mods.railcraft.api.crafting.ICokeOvenRecipe;
-import net.minecraft.item.ItemStack;
 import tectech.recipe.EyeOfHarmonyRecipe;
 
 /**
@@ -57,25 +56,6 @@ public interface ICutCornerStrategy {
      * Modify the {@link GTRecipe Research Station Recipe} map.
      */
     default void updateResearchStationRecipeMap(RecipeMap<?> recipeMap) {}
-
-    /**
-     * Modify the {@link GTRecipe Research Station GT_Recipe}.
-     * It should be invoked once per recipe on game load completion.
-     */
-    @Deprecated
-    default void updateResearchStationRecipe(GTRecipe recipe) {}
-
-    /**
-     * Modify the input and output of furnace recipes.
-     * <p>
-     * You should make modification directly on the itemstack references, like editing sizes.
-     * <p>
-     * It should be invoked once per recipe on game load completion.
-     *
-     * @param stackIn  the input itemstack
-     * @param stackOut the output itemstack
-     */
-    default void updateFurnaceRecipe_size(ItemStack stackIn, ItemStack stackOut) {}
 
     /**
      * Return the max smelting time (working value) of furnaces.
