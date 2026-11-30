@@ -312,4 +312,9 @@ public class NewConfigStrategy implements ICutCornerStrategy {
     public boolean isBinnieAcclimatiserAlwaysSuccess() {
         return NewConfig.binnieAcclimatiserAlwaysSuccess;
     }
+
+    @Override
+    public boolean isAlchemyFurnaceAccelerated() {
+        return NewConfig.thaumcraftAlchemyFurnaceAccelerated;
+    }
 }

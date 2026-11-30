@@ -251,4 +251,8 @@ public interface ICutCornerStrategy {
     default boolean isBinnieAcclimatiserAlwaysSuccess() {
         return false;
     }
+
+    default boolean isAlchemyFurnaceAccelerated() {
+        return false;
+    }
 }
