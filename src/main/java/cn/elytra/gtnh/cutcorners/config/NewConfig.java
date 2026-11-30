@@ -437,6 +437,11 @@ public class NewConfig {
     @Config.Reloadable(RELOADABLE)
     public static boolean thaumcraftAlchemyFurnaceAccelerated;
 
+    @Config.Comment("whether to disable Thermal Padding armor rendering from Galacticraft")
+    @Config.DefaultBoolean(false)
+    @Config.Reloadable(RELOADABLE) // client only
+    public static boolean galacticraftDisableThermalPaddingRendering;
+
     @Config.Comment({ "the list of MTE-internal accelerated classes (FQCN)", "GENERATED, DON'T EDIT!" })
     @Config.DefaultStringList({})
     @Config.Reloadable(RELOADABLE)

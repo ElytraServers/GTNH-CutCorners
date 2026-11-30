@@ -255,4 +255,8 @@ public interface ICutCornerStrategy {
     default boolean isAlchemyFurnaceAccelerated() {
         return false;
     }
+
+    default boolean isDisableGalacticraftThermalPaddingRendering() {
+        return false;
+    }
 }

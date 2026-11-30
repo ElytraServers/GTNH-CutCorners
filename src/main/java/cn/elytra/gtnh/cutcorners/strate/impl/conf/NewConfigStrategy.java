@@ -317,4 +317,9 @@ public class NewConfigStrategy implements ICutCornerStrategy {
     public boolean isAlchemyFurnaceAccelerated() {
         return NewConfig.thaumcraftAlchemyFurnaceAccelerated;
     }
+
+    @Override
+    public boolean isDisableGalacticraftThermalPaddingRendering() {
+        return NewConfig.galacticraftDisableThermalPaddingRendering;
+    }
 }
