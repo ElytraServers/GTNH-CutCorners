@@ -24,13 +24,13 @@ pluginManagement {
 
 plugins {
     id("com.gtnewhorizons.gtnhsettingsconvention") version "2.0.26"
-    id("cn.elytra.gradle.conventions.settings") version "1.2.0-beta.1"
+    id("cn.elytra.gradle.conventions.settings") version "1.2.2-beta"
 }
 
 elytra {
     versionCatalogs {
         create("nh") {
-            version = "2.9.0"
+            version = providers.gradleProperty("gtnhVersion")
         }
     }
 }
