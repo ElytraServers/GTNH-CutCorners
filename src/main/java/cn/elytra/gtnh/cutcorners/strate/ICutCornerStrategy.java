@@ -188,6 +188,10 @@ public interface ICutCornerStrategy {
         return original;
     }
 
+    default int getEnderIoItemConduitExtractInterval(int original) {
+        return original;
+    }
+
     default int getEnderIoLiquidConduitMaxExtractAmount(int original) {
         return original;
     }

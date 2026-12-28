@@ -375,6 +375,13 @@ public class NewConfig {
     public static final Supplier<MathOp> ITEM_CONDUIT_MAX_EXTRACT = op(
         () -> enderIoItemConduitMaxExtractAmountModification);
 
+    @Config.Comment({
+        "Fixed cooldown in ticks after a successful Ender IO Item Conduit transfer, regardless of batch size.",
+        "10 ticks = 0.5 seconds at 20 TPS. Zero or negative values keep Ender IO's original timing.",
+        "The existing enderIoItemConduitMaxExtractAmountModification setting still controls the batch size." })
+    @Config.DefaultInt(-1)
+    public static int enderIoItemConduitExtractInterval;
+
     @Config.Comment("the value modification applied to the max extract amount of Liquid (Fluid) Conduit from Ender IO")
     @Config.DefaultString("+0{min=INT_MAX}")
     @Config.Reloadable(RELOADABLE)

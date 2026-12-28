@@ -251,6 +251,12 @@ public class NewConfigStrategy implements ICutCornerStrategy {
     }
 
     @Override
+    public int getEnderIoItemConduitExtractInterval(int original) {
+        int value = NewConfig.enderIoItemConduitExtractInterval;
+        return value > 0 ? value : original;
+    }
+
+    @Override
     public int getEnderIoLiquidConduitMaxExtractAmount(int original) {
         return NewConfig.LIQUID_CONDUIT_MAX_EXTRACT.get().apply(original);
     }
