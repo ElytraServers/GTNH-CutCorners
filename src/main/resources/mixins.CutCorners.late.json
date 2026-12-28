@@ -16,6 +16,7 @@
     "crops_nh.TECropSticksMixin",
     "enderio.EnderLiquidConduitNetworkMixin",
     "enderio.ItemConduitMixin",
+    "enderio.NetworkedInventoryMixin",
     "et_futurum_requiem.BlastFurnaceAndSmoker_Mixin",
     "forestry.BeekeepingLogicMixin",
     "galacticraft.TEFuelLoaderMixin",
